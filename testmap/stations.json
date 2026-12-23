@@ -183,7 +183,7 @@
   "ponderosa-castle-rock": {"name": "Ponderosa/Castle Rock", "pos": [-5512, -1650], "nether": [-5497, -1646], "lines": ["1", "B"], "transfer": true},
   "vancouver-victoria": {"name": "Vancouver/Victoria", "pos": [-5525, -1438], "nether": [-5517, -1407], "lines": ["1", "C"], "transfer": true},
   "supermarket": {"name": "Supermarket", "pos": [-5537, -893], "nether": [-5530, -869], "lines": ["1"], "transfer": false},
-  "new-los-angeles": {"name": "New Los Angeles", "pos": [-5299, -607], "nether": [-5299, -607], "lines": ["1"], "transfer": false},
+  "los-angeles": {"name": "Los Angeles", "pos": [-5299, -607], "nether": [-5299, -607], "lines": ["1"], "transfer": false},
   "san-francisco": {"name": "San Francisco", "pos": [-5469, -805], "nether": [-5470, -775], "lines": ["1", "D"], "transfer": true},
   "santa-barbara-malibu": {"name": "Santa Barbara/Malibu", "pos": [-5375, -645], "nether": [-5359, -613], "lines": ["1"], "transfer": false},
   "quaker-states": {"name": "Quaker States", "pos": [-5120, -302], "nether": [-5106, -285], "lines": ["1"], "transfer": false},
