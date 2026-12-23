@@ -313,8 +313,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.25)}
 
 /* responsive */
 @media(max-width:760px){
-  .panel{left:0;right:0;top:auto;bottom:0;width:100%;max-height:70dvh;border-radius:26px 26px 0 0;padding-bottom:env(safe-area-inset-bottom);animation:sheetIn .9s var(--ease) .2s both}
-  .grab{display:block}
+  .panel,#helpb,.pb{display:none!important}
   .note,.coords,.leaflet-control-zoom{display:none}
   .tr{top:max(12px,env(safe-area-inset-top))}
   .corner{bottom:auto;top:calc(max(12px,env(safe-area-inset-top)) + 62px);left:auto;right:max(12px,env(safe-area-inset-right));align-items:flex-end}
@@ -324,6 +323,8 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.25)}
   .tab{font-size:11px}
 }
 @media(max-height:620px) and (min-width:761px){.tab span{display:none}.brand small{display:none}}
+@media(pointer:coarse){.panel::before,.logo path{animation:none}.panel{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}}
+body.bg *,body.bg *::before,body.bg *::after{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
 </style>
 </head>
@@ -640,8 +641,8 @@ function route(src, dst) {
   linesAt[src].forEach(l => push(src + '|' + l, 0, null, null));
   let end = null;
   while (q.length) {
-    q.sort((a, b) => dist.get(a) - dist.get(b));
-    const k = q.shift(); if (done.has(k)) continue; done.add(k);
+    let mi = 0; for (let i = 1; i < q.length; i++) if (dist.get(q[i]) < dist.get(q[mi])) mi = i;
+    const k = q.splice(mi, 1)[0]; if (done.has(k)) continue; done.add(k);
     const [s, l] = k.split('|'), d = dist.get(k);
     if (s === dst) { end = k; break; }
     (nbr[l][s] || []).forEach(e => push(e.to + '|' + l, d + e.len / TRAVEL.speed, k, e));
@@ -858,7 +859,7 @@ function tab(n) {
   if (n === 'favs') buildFavs();
 }
 document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => tab(b.dataset.tab)));
-addEventListener('resize', moveInd);
+addEventListener('resize', () => { moveInd(); if (innerWidth > 760 && matchMedia('(min-width:761px)').matches) $('panel').classList.remove('min'); });
 const foldToggle = () => $('panel').classList.toggle('min');
 $('fold').innerHTML = svg(ICO.fold); $('fold').onclick = foldToggle; $('grab').onclick = foldToggle;
 $('qx').innerHTML = svg(ICO.x);
@@ -866,7 +867,6 @@ $('helpb').innerHTML = svg(ICO.help); $('fpx').innerHTML = svg(ICO.x);
 $('keyic').innerHTML = svg(ICO.key);
 $('swap').innerHTML = svg(ICO.swap); $('dice').innerHTML = svg(ICO.dice);
 $('themeb').onclick = () => { S.theme = S.theme === 'dark' ? 'light' : 'dark'; saveS(); applyTheme(); const b = document.querySelector('#seg-theme'); if (b) { b.classList.toggle('r', S.theme === 'light'); b.querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.v === S.theme)); } };
-if (innerWidth <= 760) $('panel').classList.add('min');
 applyTheme();
 document.documentElement.style.setProperty('--dim', S.dim / 100);
 
@@ -900,13 +900,18 @@ let okTiles = 0, badTiles = 0;
 tiles.on('tileload', () => okTiles++).on('tileerror', () => badTiles++).on('load', () => {
   if (!okTiles && badTiles) banner(t('bn_tiles')); else $('banner').hidden = true;
 });
+let cooPend = null;
 map.on('mousemove', e => {
-  const x = e.latlng.lng / scale, z = -e.latlng.lat / scale;
-  $('coords').textContent = 'Overworld ' + Math.round(x) + ', ' + Math.round(z) + '  ·  Nether ' + Math.round(x / NS) + ', ' + Math.round(z / NS);
+  if (cooPend) { cooPend = e.latlng; return; }
+  cooPend = e.latlng;
+  requestAnimationFrame(() => {
+    const x = cooPend.lng / scale, z = -cooPend.lat / scale; cooPend = null;
+    $('coords').textContent = 'Overworld ' + Math.round(x) + ', ' + Math.round(z) + '  ·  Nether ' + Math.round(x / NS) + ', ' + Math.round(z / NS);
+  });
 });
 const fitPad = () => innerWidth > 760
   ? { paddingTopLeft: [Math.min(430, innerWidth * .4), 70], paddingBottomRight: [30, 40] }
-  : { paddingTopLeft: [20, 70], paddingBottomRight: [20, $('panel').offsetHeight + 20] };
+  : { paddingTopLeft: [20, 70], paddingBottomRight: [20, 20] };
 
 /* ---- lines ---- */
 const kNow = () => Math.max(0.4, Math.min(1.5, 16 * Math.pow(2, map.getZoom() - zoom.max)));
@@ -978,7 +983,7 @@ function popAct(b) {
   } else if (a === 'copy') {
     copyText(STOPS[s].c[0] + ' ' + STOPS[s].c[1]).then(() => toast(t('copied')));
   } else if (a === 'from' || a === 'to') {
-    tab('route'); setStop(a === 'from' ? 'A' : 'B', s); map.closePopup();
+    if (innerWidth <= 760) return; tab('route'); setStop(a === 'from' ? 'A' : 'B', s); map.closePopup();
     if ($('inA').value && $('inB').value) go();
     else $(a === 'from' ? 'inB' : 'inA').focus({ preventScroll: true });
   }
@@ -1329,7 +1334,7 @@ const TOUR = [
   { k: 10, ic: 'kbd', sel: '#tools', before: () => { tab('route'); } }
 ];
 let ti = -1;
-function startTour() { ti = 0; $('tour').classList.add('on'); $('panel').classList.remove('min'); toggleKey(false); showStep(); }
+function startTour() { if (innerWidth <= 760) return; ti = 0; $('tour').classList.add('on'); $('panel').classList.remove('min'); toggleKey(false); showStep(); }
 function endTour() { $('tour').classList.remove('on'); ti = -1; store.set('seen', 1); tab('route'); toggleKey(false); }
 function showStep() {
   const s = TOUR[ti];
@@ -1369,7 +1374,7 @@ addEventListener('keydown', e => {
   const tag = (e.target.tagName || '').toLowerCase(), typing = tag === 'input' || tag === 'textarea';
   if (e.key === 'Escape') { if (typing) e.target.blur(); closeSearch(); if (focusLine) isolate(null); toggleKey(false); map.closePopup(); return; }
   if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
-  switch (e.key.toLowerCase()) {
+  switch ((e.key || '').toLowerCase()) {
     case '/': e.preventDefault(); $('panel').classList.remove('min'); $('q').focus(); break;
     case 'r': e.preventDefault(); tab('route'); $('inA').focus(); break;
     case 'l': tab('lines'); break;
@@ -1379,12 +1384,13 @@ addEventListener('keydown', e => {
     case '?': startTour(); break;
   }
 });
+document.addEventListener('visibilitychange', () => document.body.classList.toggle('bg', document.hidden));
 document.addEventListener('pointerdown', e => { if (!e.target.closest('.srch') && !e.target.closest('#res')) closeSearch(); });
 
 /* ---- share link (#r=a,b) ---- */
 function fromHash() {
   const m = location.hash.match(/^#r=([^,]+),(.+)$/); if (!m) return false;
-  const a = decodeURIComponent(m[1]), b = decodeURIComponent(m[2]);
+  let a, b; try { a = decodeURIComponent(m[1]); b = decodeURIComponent(m[2]); } catch (e) { return false; }
   if (STOPS[a] && STOPS[b]) { goIds(a, b); return true; }
   return false;
 }
@@ -1406,7 +1412,7 @@ revealFn = () => {
     el.style.transition = `stroke-dashoffset 1.9s cubic-bezier(.2,.9,.2,1) ${i * 0.06}s`; el.style.strokeDashoffset = 0;
     setTimeout(() => { el.style.transition = ''; el.style.strokeDasharray = ''; el.style.strokeDashoffset = ''; }, 1900 + i * 60 + 150);
   }));
-  setTimeout(() => { if (!fromHash() && !store.get('seen', 0)) startTour(); }, 1500);
+  setTimeout(() => { if (!fromHash() && !store.get('seen', 0) && innerWidth > 760) startTour(); }, 1500);
 };
 hideSplash(); reveal();
 })();
