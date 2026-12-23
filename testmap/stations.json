@@ -3,7 +3,7 @@
   "the-eye": {"name": "The Eye", "pos": [-6429, -2601], "nether": [-6434, -2573], "lines": ["1"], "transfer": false},
   "anchorage": {"name": "Anchorage", "pos": [-6704, -2177], "nether": [-6720, -2174], "lines": ["A"], "transfer": false},
   "brochet": {"name": "Brochet", "pos": [-4539, -1952], "nether": [-4547, -1956], "lines": ["A"], "transfer": false},
-  "taylor": {"name": "Agartha", "pos": [-6121, -1981], "nether": [-6122, -1956], "lines": ["1", "B"], "transfer": true},
+  "taylor": {"name": "Agartha", "pos": [-6250, -2060], "nether": [-6250, -2060], "lines": ["1", "B"], "transfer": true},
   "regina": {"name": "Regina", "pos": [-4712, -1428], "nether": [-4713, -1443], "lines": ["B"], "transfer": false},
   "clearwater": {"name": "Clearwater", "pos": [-5189, -1208], "nether": [-5186, -1209], "lines": ["C"], "transfer": false},
   "shady-sands": {"name": "Shady Sands", "pos": [-5277, -769], "nether": [-5282, -769], "lines": ["D"], "transfer": false},
