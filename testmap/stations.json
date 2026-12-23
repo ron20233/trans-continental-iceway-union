@@ -217,7 +217,7 @@
   "zhumadian": {"name": "Zhumadian", "pos": [4918, -654], "nether": [4916, -642], "lines": ["D"], "transfer": false},
   "zhengzhou": {"name": "Zhengzhou", "pos": [5076, -642], "nether": [5085, -643], "lines": ["D"], "transfer": false},
   "seoul": {"name": "Seoul", "pos": [5694, -786], "nether": [5691, -790], "lines": ["D"], "transfer": false},
-  "teslin": {"name": "Teslin", "pos": [-6121, -2177], "nether": [-6121, -2177], "lines": ["1", "A"], "transfer": true},
+  "teslin": {"name": "Teslin", "pos": [-6121, -2177], "nether": [-6121, -2177], "lines": ["A"], "transfer": false},
   "merida": {"name": "Merida", "pos": [-4004, 39], "nether": [-4004, 39], "lines": ["4"], "transfer": false},
   "rio": {"name": "Rio", "pos": [-3743, -23], "nether": [-3743, -23], "lines": ["4"], "transfer": false},
   "alba": {"name": "Alba", "pos": [-3337, 554], "nether": [-3337, 554], "lines": ["4"], "transfer": false},
