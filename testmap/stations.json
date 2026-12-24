@@ -22,7 +22,7 @@
   "rio-de-janeiro": {"name": "Rio de Janeiro", "pos": [-1943, 2018], "nether": [-1954, 2018], "lines": ["5", "F"], "transfer": true},
   "champa": {"name": "Champa", "pos": [-2354, 2498], "nether": [-2358, 2492], "lines": ["5"], "transfer": false},
   "buenos-aires": {"name": "Buenos Aires", "pos": [-2672, 2669], "nether": [-2664, 2664], "lines": ["5"], "transfer": false},
-  "asheville": {"name": "Asheville", "pos": [-3655, -708], "nether": [-3660, -706], "lines": ["5", "C"], "transfer": true},
+  "asheville": {"name": "Asheville", "pos": [-3655, -708], "nether": [-3660, -706], "lines": ["5"], "transfer": false},
   "atlanta": {"name": "Atlanta", "pos": [-3801, -613], "nether": [-3793, -603], "lines": ["5", "C"], "transfer": true},
   "gainesville": {"name": "Gainesville", "pos": [-3675, -388], "nether": [-3676, -384], "lines": ["5", "D"], "transfer": true},
   "miami": {"name": "Miami", "pos": [-3598, -230], "nether": [-3595, -235], "lines": ["5", "E"], "transfer": true},
@@ -183,7 +183,7 @@
   "ponderosa-castle-rock": {"name": "Ponderosa/Castle Rock", "pos": [-5512, -1650], "nether": [-5497, -1646], "lines": ["1", "B"], "transfer": true},
   "vancouver-victoria": {"name": "Vancouver/Victoria", "pos": [-5525, -1438], "nether": [-5517, -1407], "lines": ["1", "C"], "transfer": true},
   "supermarket": {"name": "Supermarket", "pos": [-5537, -893], "nether": [-5530, -869], "lines": ["1"], "transfer": false},
-  "los-angeles": {"name": "Los Angeles", "pos": [-5299, -607], "nether": [-5299, -607], "lines": ["1"], "transfer": false},
+  "new-los-angeles": {"name": "New Los Angeles", "pos": [-5299, -607], "nether": [-5299, -607], "lines": ["1"], "transfer": false},
   "san-francisco": {"name": "San Francisco", "pos": [-5469, -805], "nether": [-5470, -775], "lines": ["1", "D"], "transfer": true},
   "santa-barbara-malibu": {"name": "Santa Barbara/Malibu", "pos": [-5375, -645], "nether": [-5359, -613], "lines": ["1"], "transfer": false},
   "quaker-states": {"name": "Quaker States", "pos": [-5120, -302], "nether": [-5106, -285], "lines": ["1"], "transfer": false},
@@ -248,5 +248,6 @@
   "toyohara": {"name": "Toyohara", "pos": [6371, -1276], "nether": [6382, -1276], "lines": ["16"], "transfer": false},
   "cdo": {"name": "CDO", "pos": [5585, 631], "nether": [5585, 631], "lines": ["16"], "transfer": false},
   "nambara": {"name": "Nambara", "pos": [43, 721], "nether": [43, 721], "lines": ["E"], "transfer": false},
-  "africa-india": {"name": "Africa-India", "pos": [1049, 199], "nether": [1049, 199], "lines": ["9"], "transfer": false}
+  "africa-india": {"name": "Africa-India", "pos": [1049, 199], "nether": [1049, 199], "lines": ["9"], "transfer": false},
+  "kaia-new-charlotte": {"name": "Kaia/New Charlotte", "pos": [-3493, -613], "nether": [-3493, -592], "lines": ["C"], "transfer": false}
 }
