@@ -249,5 +249,6 @@
   "cdo": {"name": "CDO", "pos": [5585, 631], "nether": [5585, 631], "lines": ["16"], "transfer": false},
   "nambara": {"name": "Nambara", "pos": [43, 721], "nether": [43, 721], "lines": ["E"], "transfer": false},
   "africa-india": {"name": "Africa-India", "pos": [1049, 199], "nether": [1049, 199], "lines": ["9"], "transfer": false},
-  "kaia-new-charlotte": {"name": "Kaia/New Charlotte", "pos": [-3493, -613], "nether": [-3493, -592], "lines": ["C"], "transfer": false}
+  "kaia-new-charlotte": {"name": "Kaia/New Charlotte", "pos": [-3493, -613], "nether": [-3493, -592], "lines": ["C"], "transfer": false},
+  "pyongyang-pyongsong": {"name": "Pyongyang/Pyongsong", "pos": [5639, -887], "nether": [5644, -860], "lines": ["15"], "transfer": false}
 }
