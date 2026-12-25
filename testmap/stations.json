@@ -154,7 +154,7 @@
   "paris": {"name": "Paris", "pos": [102, -1408], "nether": [96, -1400], "lines": ["C", "8"], "transfer": true},
   "bilbao": {"name": "Bilbao", "pos": [-103, -1093], "nether": [-103, -1093], "lines": ["7"], "transfer": false},
   "madrid-toledo": {"name": "Madrid/Toledo", "pos": [-189, -904], "nether": [-183, -929], "lines": ["7", "D"], "transfer": true},
-  "huelva": {"name": "Huelva", "pos": [-301, -777], "nether": [-319, -778], "lines": ["6"], "transfer": true},
+  "huelva": {"name": "Huelva", "pos": [-301, -777], "nether": [-319, -778], "lines": ["6"], "transfer": false},
   "frostpeaks": {"name": "Frostpeaks", "pos": [-242, -562], "nether": [-245, -566], "lines": ["6"], "transfer": false},
   "songhai-florida": {"name": "New Napata", "pos": [-242, 442], "nether": [-244, 433], "lines": ["6", "E"], "transfer": true},
   "aba": {"name": "Aba", "pos": [329, 776], "nether": [331, 775], "lines": ["E"], "transfer": false},
