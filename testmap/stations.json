@@ -118,7 +118,7 @@
   "napata": {"name": "Napata", "pos": [1435, 260], "nether": [1432, 264], "lines": ["10", "E"], "transfer": true},
   "asmara": {"name": "Asmara", "pos": [1698, 275], "nether": [1696, 276], "lines": ["10", "11", "E"], "transfer": true},
   "aden": {"name": "Aden", "pos": [1943, 408], "nether": [1934, 416], "lines": ["11", "E"], "transfer": true},
-  "fih": {"name": "Fih", "pos": [3566, 477], "nether": [3570, 467], "lines": ["E"], "transfer": false},
+  "fih": {"name": "Fih", "pos": [3585, 477], "nether": [3570, 467], "lines": ["E", "13"], "transfer": true},
   "elysium-addis": {"name": "Elysium/Addis", "pos": [1660, 608], "nether": [1655, 603], "lines": ["10"], "transfer": false},
   "palantir": {"name": "Palantir", "pos": [1591, 795], "nether": [1599, 794], "lines": ["10"], "transfer": false},
   "kampala": {"name": "Kampala", "pos": [1469, 961], "nether": [1476, 968], "lines": ["10"], "transfer": false},
