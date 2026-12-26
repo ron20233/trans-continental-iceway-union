@@ -732,6 +732,8 @@
     {"type": "merge", "pos": [-351, -2365], "angle": 90, "size": [14.5, 20.0]},
     {"type": "intersection", "pos": [-336, -2360], "angle": -90, "size": [13.2, 20.0]},
     {"type": "merge", "pos": [1720, 280], "angle": -90, "size": [14.5, 20.0]},
-    {"type": "merge", "pos": [1938, 385], "angle": -180, "size": [14.5, 20.0]}
+    {"type": "merge", "pos": [1938, 385], "angle": -180, "size": [14.5, 20.0]},
+    {"type": "merge", "pos": [-2923, -2025], "angle": 0, "size": [14.5, 20.0]},
+    {"type": "merge", "pos": [-3060, -1933], "angle": -90, "size": [14.5, 20.0]}
   ]
 }
