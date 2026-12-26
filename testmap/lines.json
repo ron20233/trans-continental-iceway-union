@@ -558,8 +558,8 @@
         [-3670, -388],
         [-414, -388],
         [-414, -904],
-        [120, -904],
-        [120, -1086],
+        [-93, -904],
+        [-93, -1086],
         [490, -1086],
         [490, -1129],
         [765, -1129],
@@ -680,7 +680,6 @@
     {"type": "intersection", "pos": [1688, -1493], "angle": -90, "size": [13.2, 20.0]},
     {"type": "intersection", "pos": [-4678, -708], "angle": -90, "size": [13.2, 20.0]},
     {"type": "intersection", "pos": [-336, -909], "angle": -90, "size": [13.2, 20.0]},
-    {"type": "intersection", "pos": [-12, -904], "angle": -90, "size": [13.2, 20.0]},
     {"type": "intersection", "pos": [389, -1086], "angle": -90, "size": [13.2, 20.0]},
     {"type": "intersection", "pos": [922, -1181], "angle": -90, "size": [13.2, 20.0]},
     {"type": "intersection", "pos": [943, -1045], "angle": -90, "size": [13.2, 20.0]},
@@ -701,7 +700,6 @@
     {"type": "merge", "pos": [-3761, -461], "angle": -90, "size": [14.5, 20.0]},
     {"type": "merge", "pos": [-3675, -414], "angle": -180, "size": [14.5, 20.0]},
     {"type": "merge", "pos": [-164, -909], "angle": -90, "size": [14.5, 20.0]},
-    {"type": "merge", "pos": [-118, -909], "angle": 90, "size": [14.5, 20.0]},
     {"type": "merge", "pos": [790, -1181], "angle": -90, "size": [14.5, 20.0]},
     {"type": "merge", "pos": [943, -958], "angle": -180, "size": [14.5, 20.0]},
     {"type": "merge", "pos": [1906, -1023], "angle": -90, "size": [14.5, 20.0]},
@@ -734,6 +732,8 @@
     {"type": "merge", "pos": [1720, 280], "angle": -90, "size": [14.5, 20.0]},
     {"type": "merge", "pos": [1938, 385], "angle": -180, "size": [14.5, 20.0]},
     {"type": "merge", "pos": [-2923, -2025], "angle": 0, "size": [14.5, 20.0]},
-    {"type": "merge", "pos": [-3060, -1933], "angle": -90, "size": [14.5, 20.0]}
+    {"type": "merge", "pos": [-3060, -1933], "angle": -90, "size": [14.5, 20.0]},
+    {"type": "merge", "pos": [-98, -1070], "angle": 0, "size": [14.5, 20.0]},
+    {"type": "intersection", "pos": [-15, -1086], "angle": -90, "size": [13.2, 20.0]}
   ]
 }
