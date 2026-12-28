@@ -107,7 +107,7 @@
   "tongliao": {"name": "Ulanhot", "pos": [5475, -1172], "nether": [5450, -1166], "lines": ["C"], "transfer": false},
   "kaga": {"name": "Kaga", "pos": [5855, -1066], "nether": [5846, -1048], "lines": ["C"], "transfer": false},
   "copenhagen-germany-town": {"name": "Copenhagen/England (Town)", "pos": [525, -1763], "nether": [536, -1789], "lines": ["10"], "transfer": false},
-  "salzburg-vienna": {"name": "SalzBurg/Vienna", "pos": [635, -1374], "nether": [614, -1387], "lines": ["10", "C"], "transfer": true},
+  "salzburg-fucking": {"name": "SalzBurg/Fucking", "pos": [635, -1374], "nether": [614, -1387], "lines": ["10", "C"], "transfer": true},
   "skopje": {"name": "Skopje", "pos": [948, -955], "nether": [953, -996], "lines": ["10", "D"], "transfer": true},
   "athens": {"name": "Athens", "pos": [1053, -820], "nether": [1056, -828], "lines": ["10"], "transfer": false},
   "fethiye": {"name": "Fethiye/Kemer", "pos": [1323, -732], "nether": [1308, -733], "lines": ["10", "11"], "transfer": true},
