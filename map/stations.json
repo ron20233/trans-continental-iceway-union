@@ -224,7 +224,7 @@
   "lira": {"name": "Lira", "pos": [-3445, 1304], "nether": [-3420, 1304], "lines": ["1"], "transfer": false},
   "persici": {"name": "Persici", "pos": [-2220, 1866], "nether": [-2220, 1866], "lines": ["1"], "transfer": false},
   "buffalo": {"name": "Buffalo", "pos": [-3524, -1062], "nether": [-3524, -1052], "lines": ["4"], "transfer": false},
-  "montgomery": {"name": "Montgomery", "pos": [-3923, -471], "nether": [-3912, -471], "lines": ["4"], "transfer": false},
+  "rial": {"name": "Rial", "pos": [-3923, -471], "nether": [-3912, -471], "lines": ["4"], "transfer": false},
   "canseau": {"name": "Canseau", "pos": [-2757, -1161], "nether": [-2757, -1182], "lines": ["B"], "transfer": false},
   "boriken": {"name": "Boriken", "pos": [-2994, 174], "nether": [-2994, 174], "lines": ["5"], "transfer": false},
   "gibraltar": {"name": "Gibraltar", "pos": [-242, -660], "nether": [-264, -660], "lines": ["6"], "transfer": false},
