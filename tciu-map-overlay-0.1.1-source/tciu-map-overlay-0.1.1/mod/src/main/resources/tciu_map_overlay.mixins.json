@@ -1,0 +1,8 @@
+{
+	"required": false,
+	"package": "info.tciu.mapoverlay.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"plugin": "info.tciu.mapoverlay.mixin.XaeroPlugin",
+	"client": ["GuiMapMixin", "MinimapRendererMixin"],
+	"injectors": { "defaultRequire": 0 }
+}
