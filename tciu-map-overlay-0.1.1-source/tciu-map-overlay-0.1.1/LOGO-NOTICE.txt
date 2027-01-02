@@ -1,0 +1,10 @@
+The MIT License in LICENSE does not cover the TCIU logo. These files are
+Copyright (c) Trans-Continental Iceway Union, all rights reserved:
+
+  assets/tciu_map_overlay/icon.png
+  assets/tciu_map_overlay/textures/logo.png
+
+(In the source code they are under mod/src/main/resources/.)
+
+You may pass them on as part of unmodified copies of this mod. If you publish
+a changed version, replace them with your own.
