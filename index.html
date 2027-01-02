@@ -238,6 +238,11 @@ footer img{width:28px;height:28px;margin:0 auto 12px;opacity:.9}
   .g4{grid-template-columns:repeat(2,1fr)}
   .g3{grid-template-columns:repeat(2,1fr)}
 }
+@media (min-width:761px) and (max-width:900px){
+  .bar{gap:12px}
+  .bar .btn-sm{white-space:nowrap}
+  .nav a{padding:8px 6px;font-size:.8rem}
+}
 @media (max-width:760px){
   .burger{display:block}
   .bar .btn-sm{display:none}
@@ -285,6 +290,7 @@ footer img{width:28px;height:28px;margin:0 auto 12px;opacity:.9}
   <nav class="nav" id="nav" aria-label="Main">
     <span class="pill" id="pill"></span>
     <a href="#bulletin">Bulletin</a>
+    <a href="#iceways">Iceways</a>
     <a href="#mission">Mission</a>
     <a href="#network">Network</a>
     <a href="#links">Links</a>
@@ -323,6 +329,30 @@ footer img{width:28px;height:28px;margin:0 auto 12px;opacity:.9}
           <p>Get the newest updates, open a ticket, and meet the team.</p>
         </a>
       </div>
+    </div>
+  </section>
+
+  <section id="iceways">
+    <div class="wrap">
+      <div class="head rv"><h2>What is an ice highway?</h2><p class="sub">The fastest way to cross a Minecraft world by boat.</p></div>
+      <div class="grid g3">
+        <div class="tile rv">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 14h18l-3 5H6l-3-5z"/><path d="M8 14 16 4"/></svg></div>
+          <h3>Boats glide on ice</h3>
+          <p>A boat on ice barely slows down. It can reach about 40 blocks per second on packed ice and over 70 on blue ice. Sprinting is under 6.</p>
+        </div>
+        <div class="tile rv" style="--d:.06s">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><rect x="9" y="7" width="6" height="10"/></svg></div>
+          <h3>The Nether shrinks the trip</h3>
+          <p>One block in the Nether equals eight in the Overworld. On blue ice, that works out to more than 550 Overworld blocks every second.</p>
+        </div>
+        <div class="tile rv" style="--d:.12s">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M8 3 4 21M16 3l4 18M12 4v3M12 11v3M12 18v3"/></svg></div>
+          <h3>Put together, a highway</h3>
+          <p>Pave a long, clear path of ice through the Nether and link it to the Overworld with portals. Hop in a boat, ride to your stop, and step out near your destination.</p>
+        </div>
+      </div>
+      <p class="copy rv">For example, a <strong>10,000 block</strong> Overworld journey takes about <strong>30 minutes</strong> of sprinting. On a straight blue ice highway in the Nether, it takes <strong>under 20 seconds</strong> at top speed.</p>
     </div>
   </section>
 
