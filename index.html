@@ -388,14 +388,14 @@ footer img{width:28px;height:28px;margin:0 auto 12px;opacity:.9}
     <div class="wrap">
       <div class="head rv"><h2>The Trans-Continental Iceway</h2><p class="sub">Terra Nostra's first and largest organized Nether iceway system, with a non-biased mindset that benefits all nations.</p></div>
       <div class="grid g4">
-        <div class="tile stat rv"><b data-n="324">0</b><span>Stops</span></div>
-        <div class="tile stat rv" style="--d:.06s"><b data-n="242">0</b><span>Towns</span></div>
-        <div class="tile stat rv" style="--d:.12s"><b data-n="79">0</b><span>Transfers</span></div>
-        <div class="tile stat rv" style="--d:.18s"><b data-n="37">0</b><span>Intersections</span></div>
-        <div class="tile stat rv"><b data-n="23">0</b><span>Lines</span></div>
-        <div class="tile stat rv" style="--d:.06s"><b data-n="15">0</b><span>Merged line sections</span></div>
+        <div class="tile stat rv"><b data-n="331" data-stat="stops">0</b><span>Stops</span></div>
+        <div class="tile stat rv" style="--d:.06s"><b data-n="252" data-stat="towns">0</b><span>Towns</span></div>
+        <div class="tile stat rv" style="--d:.12s"><b data-n="79" data-stat="transfers">0</b><span>Transfers</span></div>
+        <div class="tile stat rv" style="--d:.18s"><b data-n="43" data-stat="intersections">0</b><span>Intersections</span></div>
+        <div class="tile stat rv"><b data-n="23" data-stat="lines">0</b><span>Lines</span></div>
+        <div class="tile stat rv" style="--d:.06s"><b data-n="18" data-stat="merged">0</b><span>Merged line sections</span></div>
         <div class="tile stat rv" style="--d:.12s"><b data-n="2">0</b><span>Headquarters</span></div>
-        <div class="tile stat rv" style="--d:.18s"><b data-n="160456">0</b><span>Blocks long</span></div>
+        <div class="tile stat rv" style="--d:.18s"><b data-n="175807" data-stat="blocks">0</b><span>Blocks long</span></div>
       </div>
       <p class="copy rv">All of our iceways run at <strong>y=125</strong> in the Nether, through the locations of major cities. Lines <strong>1-16</strong> run vertically from north to south, and lines <strong>A-F</strong> run horizontally from west to east. One Nether block equals eight Overworld blocks. The key on the map shows the status and information of each stop and intersection.</p>
       <a class="btn btn-primary rv" href="https://tciu.info/map" data-nav>Access the Map</a>
@@ -542,8 +542,9 @@ footer img{width:28px;height:28px;margin:0 auto 12px;opacity:.9}
   addEventListener('scroll',function(){if(scrollY<200){links.forEach(function(a){a.classList.remove('on')});current=null;movePill(null)}},{passive:true});
 
   function countUp(el){
-    var end=+el.dataset.n,dur=reduce?0:1500,t0=performance.now();
+    var end=+el.dataset.n,dur=reduce?0:1500,t0=performance.now(),run=el._run=(el._run||0)+1;
     function f(t){
+      if(el._run!==run)return;
       var p=dur?Math.min((t-t0)/dur,1):1;
       var v=Math.round(end*(1-Math.pow(1-p,3)));
       el.textContent=v.toLocaleString('en-US');
@@ -551,6 +552,52 @@ footer img{width:28px;height:28px;margin:0 auto 12px;opacity:.9}
     }
     requestAnimationFrame(f);
   }
+
+  /* Network stats, counted from the map's own data files (map/stations.json and map/lines.json).
+     The data-n numbers in the page are only a fallback for when those files can't be loaded. */
+  function networkStats(stations,net){
+    var st=Object.keys(stations).map(function(k){return stations[k]});
+    var sym=function(type){return (net.symbols||[]).filter(function(i){return i.type===type}).length};
+    var blocks=0;
+    net.lines.forEach(function(l){
+      // length of the line between its first and last stop, as on the map
+      var lo=Infinity,hi=-Infinity;
+      st.forEach(function(s){
+        if((s.lines||[]).map(String).indexOf(String(l.id))<0)return;
+        var best=Infinity,at=0,acc=0;
+        for(var i=1;i<l.points.length;i++){
+          var a=l.points[i-1],b=l.points[i],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);
+          var t=len?Math.max(0,Math.min(1,((s.pos[0]-a[0])*dx+(s.pos[1]-a[1])*dz)/(len*len))):0;
+          var d=Math.hypot(s.pos[0]-a[0]-t*dx,s.pos[1]-a[1]-t*dz);
+          if(d<best){best=d;at=acc+t*len}
+          acc+=len;
+        }
+        lo=Math.min(lo,at);hi=Math.max(hi,at);
+      });
+      if(hi>lo)blocks+=hi-lo;
+    });
+    return {
+      stops:st.reduce(function(n,s){return n+(s.lines||[]).length},0), // a station on two lines is two stops
+      towns:st.length, // one per station on the map
+      transfers:st.filter(function(s){return s.transfer}).length,
+      intersections:sym('intersection'),
+      lines:net.lines.length,
+      merged:Math.round(sym('merge')/2), // one symbol at each end of a merged section
+      blocks:Math.round(blocks)
+    };
+  }
+  function getJSON(u){
+    return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
+  }
+  Promise.all([getJSON('map/stations.json'),getJSON('map/lines.json')]).then(function(d){
+    var n=networkStats(d[0],d[1]);
+    [].slice.call(document.querySelectorAll('[data-stat]')).forEach(function(el){
+      var v=n[el.dataset.stat];
+      if(!(v>0)||v===+el.dataset.n)return;
+      el.dataset.n=v;
+      if(el._run)countUp(el);
+    });
+  }).catch(function(e){console.warn('Network stats: using saved numbers.',e)});
 
   function startReveal(){
     var io=new IntersectionObserver(function(es){
