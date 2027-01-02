@@ -55,7 +55,7 @@
   "tahran": {"name": "Tahran", "pos": [2349, -639], "nether": [2348, -643], "lines": ["13", "D"], "transfer": true},
   "kabul": {"name": "Kabul", "pos": [3086, -614], "nether": [3080, -620], "lines": ["13", "D"], "transfer": true},
   "dwarka": {"name": "Dwarka", "pos": [3099, -35], "nether": [3106, -38], "lines": ["13"], "transfer": false},
-  "sita": {"name": "Sita", "pos": [3493, -35], "nether": [3480, -45], "lines": ["13"], "transfer": false},
+  "sita": {"name": "Sita", "pos": [3493, -35], "nether": [3480, -45], "lines": ["13"], "transfer": false, "town": true},
   "san-sitee": {"name": "San Sitee", "pos": [3576, 120], "nether": [3574, 118], "lines": ["13"], "transfer": false},
   "ceylon": {"name": "Ceylon", "pos": [3585, 598], "nether": [3589, 596], "lines": ["13"], "transfer": false},
   "siberia-russia": {"name": "Siberia-Russia", "pos": [2888, -2483], "nether": [2903, -2480], "lines": ["14", "A"], "transfer": true},
