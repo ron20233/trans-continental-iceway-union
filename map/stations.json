@@ -12,7 +12,7 @@
   "edmonton": {"name": "Edmonton", "pos": [-5075, -1767], "nether": [-5081, -1765], "lines": ["2"], "transfer": false},
   "valderix": {"name": "HBC", "pos": [-4242, -2025], "nether": [-4256, -2015], "lines": ["3", "A"], "transfer": true},
   "vinland-qu-bec": {"name": "Quebec", "pos": [-3463, -2110], "nether": [-3460, -2116], "lines": ["4", "A"], "transfer": true},
-  "ungava": {"name": "Ungava", "pos": [-2916, -2044], "nether": [-2932, -2042], "lines": ["5", "A"], "transfer": true},
+  "ungava": {"name": "Ungava", "pos": [-2916, -2044], "nether": [-2932, -2042], "lines": ["5", "A"], "transfer": true, "town": true},
   "micoua": {"name": "Micoua", "pos": [-3079, -1552], "nether": [-3076, -1549], "lines": ["5"], "transfer": false},
   "cadeau": {"name": "Cadeau", "pos": [-2910, -1291], "nether": [-2913, -1287], "lines": ["5"], "transfer": false},
   "saint-john": {"name": "Saint John", "pos": [-2964, -1213], "nether": [-2964, -1209], "lines": ["5"], "transfer": false},
